@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil Buat Sayangku 🥰</title>
+  <style>
+    body { 
+      font-family: 'Arial', sans-serif; 
+      max-width: 600px; 
+      margin: 2rem auto; 
+      padding: 0 1rem; 
+      text-align: center; 
+      background-color: #ffe6f2;
+    }
+    .profil-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255,105,180,0.2);
+    }
+    img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ff69b4;
+    }
+    h1 { color: #ff69b4; }
+    .pesan {
+      font-size: 1.2rem;
+      color: #333;
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #fff0f7;
+      border-radius: 10px;
+    }
+    .hobi { color: #ff4500; font-weight: bold; }
+    .waktu { font-size: 0.8rem; color: #666; margin-top: 1rem; }
+  </style>
+  <!-- Tambahkan Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <div class="profil-card">
+    <h1>Halo, <span id="nama-pacar">Sayangku</span>! 🥰</h1>
+    <img id="foto-profil" src="https://via.placeholder.com/200" alt="Foto pacar">
+    <div class="pesan" id="pesan-cinta">Tunggu yaa, pesan dari kamu sedang datang...</div>
+    <div>
+      <span>Hobi Ku:</span> <span class="hobi" id="hobi-pacar">-</span>
+    </div>
+    <div class="waktu" id="waktu-update">Diperbarui pada: -</div>
+  </div>
+
+  <script>
+    // Konfigurasi Firebase (SAMA DENGAN YANG DI EDIT.HTML!)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBg7L8pNmruorh6i1MuVzhVTcHXHvhmmlo",
+  authDomain: "mygf-699f4.firebaseapp.com",
+  databaseURL: "https://console.firebase.google.com/u/0/project/mygf-699f4/database/mygf-699f4-default-rtdb/data",
+  projectId: "mygf-699f4",
+  storageBucket: "mygf-699f4.firebasestorage.app",
+  messagingSenderId: "474117002709",
+  appId: "1:474117002709:web:a36ec346472ecf6e37595c",
+  measurementId: "G-P56G3KJBNQ"
+    };
+
+    // Inisialisasi Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database().ref("profilPacar");
+
+    // Update data secara real-time ketika ada perubahan
+    db.on("value", (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        document.getElementById("nama-pacar").textContent = data.nama || "Sayangku";
+        document.getElementById("foto-profil").src = data.foto || "https://via.placeholder.com/200";
+        document.getElementById("pesan-cinta").textContent = data.pesan || "Aku cinta kamu banget! ❤️";
+        document.getElementById("hobi-pacar").textContent = data.hobi || "Semua yang ada sama kamu 😉";
+        document.getElementById("waktu-update").textContent = "Diperbarui pada: " + data.waktuUpdate;
+      }
+    });
+  </script>
+</body>
+</html>
